@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Etiqueta esencial para que el diseño sea adaptable (responsive) en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockLab - Gestión Inteligente de Inventario</title>
+    
+    <!-- CSS interno: Todo el estilo está contenido aquí, sin archivos externos -->
+    <style>
+        /* =========================================
+           1. VARIABLES Y RESETEO BÁSICO
+           ========================================= */
+        :root {
+            /* Paleta de colores moderna (tonos azulados/pizarra y acentos vibrantes) */
+            --color-primario: #2563eb;       /* Azul vibrante para botones y acentos */
+            --color-primario-oscuro: #1d4ed8;
+            --color-fondo: #f8fafc;          /* Gris muy claro para el fondo general */
+            --color-superficie: #ffffff;     /* Blanco puro para tarjetas y bloques */
+            --color-texto: #1e293b;          /* Gris oscuro para lectura cómoda */
+            --color-texto-suave: #64748b;    /* Gris medio para subtítulos */
+            --color-borde: #e2e8f0;          /* Gris suave para líneas divisorias */
+            --sombra-suave: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radio-borde: 12px;             /* Esquinas redondeadas modernas */
+        }
+
+        /* Reseteo para evitar márgenes inesperados de los navegadores */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            /* Desplazamiento suave al hacer clic en los enlaces del menú */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        /* Contenedor centralizado para limitar el ancho en pantallas grandes */
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* =========================================
+           2. CABECERA Y MENÚ DE NAVEGACIÓN
+           ========================================= */
+        header {
+            background-color: var(--color-superficie);
+            border-bottom: 1px solid var(--color-borde);
+            position: sticky; /* Hace que el menú se quede fijo arriba al hacer scroll */
+            top: 0;
+            z-index: 100;
+        }
+
+        .barra-navegacion {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        /* Estilo del logotipo */
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-primario);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--color-texto);
+        }
+
+        /* Lista de enlaces del menú */
+        .menu-enlaces {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .menu-enlaces a {
+            text-decoration: none;
+            color: var(--color-texto);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .menu-enlaces a:hover {
+            color: var(--color-primario);
+        }
+
+        /* =========================================
+           3. CONTENIDO PRINCIPAL (SECCIÓN HERO)
+           ========================================= */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, var(--color-superficie) 0%, var(--color-fondo) 100%);
+            border-bottom: 1px solid var(--color-borde);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        /* Caja destacada para el Elevator Pitch */
+        .elevator-pitch {
+            max-width: 750px;
+            margin: 0 auto 35px auto;
+            font-size: 1.2rem;
+            color: var(--color-texto-suave);
+        }
+
+        /* Botón principal de llamada a la acción (CTA) */
+        .boton-cta {
+            display: inline-block;
+            background-color: var(--color-primario);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .boton-cta:hover {
+            background-color: var(--color-primario-oscuro);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           4. SECCIONES DE FUNCIONALIDADES (F1, F2, F3)
+           ========================================= */
+        .seccion-funcionalidades {
+            padding: 70px 0;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .subtitulo-seccion {
+            text-align: center;
+            color: var(--color-texto-suave);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Diseño en cuadrícula (Grid) adaptable para las funcionalidades */
+        .cuadricula-funcionalidades {
+            display: grid;
+            /* Crea columnas automáticas de mínimo 300px; si no caben, pasan abajo */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjeta individual para cada funcionalidad */
+        .tarjeta-funcionalidad {
+            background-color: var(--color-superficie);
+            padding: 35px 30px;
+            border-radius: var(--radio-borde);
+            border: 1px solid var(--color-borde);
+            box-shadow: var(--sombra-suave);
+            transition: transform 0.2s ease;
+        }
+
+        .tarjeta-funcionalidad:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Etiqueta visual (ej. F1, F2, F3) */
+        .etiqueta-f {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: var(--color-primario);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta-funcionalidad h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+        }
+
+        .tarjeta-funcionalidad p {
+            color: var(--color-texto-suave);
+            font-size: 0.98rem;
+        }
+
+        /* =========================================
+           5. PIE DE PÁGINA (FOOTER)
+           ========================================= */
+        footer {
+            background-color: var(--color-superficie);
+            border-top: 1px solid var(--color-borde);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--color-texto-suave);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        /* =========================================
+           6. ADAPTACIÓN A MÓVILES (MEDIA QUERIES)
+           ========================================= */
+        @media (max-width: 768px) {
+            /* En pantallas pequeñas, apilamos el logo y el menú */
+            .barra-navegacion {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+                gap: 15px;
+            }
+
+            .menu-enlaces {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 50px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .elevator-pitch {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         CABECERA Y MENÚ
+         ========================================= -->
+    <header>
+        <div class="contenedor barra-navegacion">
+            <!-- Nombre del proyecto -->
+            <a href="#" class="logo">Stock<span>Lab</span></a>
+            
+            <!-- Menú de navegación que apunta a cada sección mediante su ID -->
+            <nav>
+                <ul class="menu-enlaces">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#funcionalidad-1">[F1]</a></li>
+                    <li><a href="#funcionalidad-2">[F2]</a></li>
+                    <li><a href="#funcionalidad-3">[F3]</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================
+         CONTENIDO PRINCIPAL (MAIN)
+         ========================================= -->
+    <main id="inicio">
+        
+        <!-- Sección de bienvenida y Elevator Pitch -->
+        <section class="hero">
+            <div class="contenedor">
+                <h1>Bienvenido a StockLab</h1>
+                <!-- Sustituye el texto entre corchetes por tu Elevator Pitch del Hito 1 -->
+                <p class="elevator-pitch">
+                    [Aquí va el elevator pitch del Hito 1: Explica brevemente qué problema resuelve StockLab, a quién va dirigido y cuál es su propuesta de valor principal en un par de frases directas y atractivas.]
+                </p>
+                <a href="#funcionalidades" class="boton-cta">Explorar funcionalidades</a>
+            </div>
+        </section>
+
+        <!-- Contenedor de las 3 funcionalidades principales -->
+        <section id="funcionalidades" class="seccion-funcionalidades">
+            <div class="contenedor">
+                <h2 class="titulo-seccion">Nuestras Funcionalidades</h2>
+                <p class="subtitulo-seccion">Descubre las herramientas clave diseñadas para optimizar tu flujo de trabajo.</p>
+
+                <!-- Cuadrícula que agrupa F1, F2 y F3 -->
+                <div class="cuadricula-funcionalidades">
+                    
+                    <!-- SECCIÓN FUNCIONALIDAD 1 -->
+                    <article id="funcionalidad-1" class="tarjeta-funcionalidad">
+                        <span class="etiqueta-f">Funcionalidad 1</span>
+                        <h3>[Nombre de F1]</h3>
+                        <p>
+                            [Descripción detallada de la primera funcionalidad del proyecto. Explica qué hace y qué beneficio aporta al usuario.]
+                        </p>
+                    </article>
+
+                    <!-- SECCIÓN FUNCIONALIDAD 2 -->
+                    <article id="funcionalidad-2" class="tarjeta-funcionalidad">
+                        <span class="etiqueta-f">Funcionalidad 2</span>
+                        <h3>[Nombre de F2]</h3>
+                        <p>
+                            [Descripción detallada de la segunda funcionalidad del proyecto. Explica qué hace y qué beneficio aporta al usuario.]
+                        </p>
+                    </article>
+
+                    <!-- SECCIÓN FUNCIONALIDAD 3 -->
+                    <article id="funcionalidad-3" class="tarjeta-funcionalidad">
+                        <span class="etiqueta-f">Funcionalidad 3</span>
+                        <h3>[Nombre de F3]</h3>
+                        <p>
+                            [Descripción detallada de la tercera funcionalidad del proyecto. Explica qué hace y qué beneficio aporta al usuario.]
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         PIE DE PÁGINA
+         ========================================= -->
+    <footer>
+        <div class="contenedor">
+            <p><strong>StockLab</strong> &copy; 2026 - Todos los derechos reservados.</p>
+            <p>Proyecto desarrollado para el Hito 1.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
